@@ -38,6 +38,8 @@ yarn-error.*
 
 example
 
+expo_public.env
+
 # generated native folders
 /ios
 /android
