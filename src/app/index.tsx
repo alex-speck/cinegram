@@ -1,41 +1,41 @@
-import MovieCard from "@/components/MovieCard";
-import { useFilmes } from "@/hooks/useFilmes";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
+
+import NowPlayingMovies from "@/components/page/NowPlayingMovies";
+import TopRatedMovies from "@/components/page/TopRatedMovies";
+import UpcomingMovies from "@/components/page/UpcomingMovies";
+import Select from "@/components/ui/Select";
+import { useState } from "react";
+import Animated, {
+  FadeIn,
+  FadeOut
+} from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+const options = {
+  top: TopRatedMovies,
+  nowPlaying: NowPlayingMovies,
+  upcoming: UpcomingMovies
+}
 
 export default function Index() {
-  const { filmesQuery } = useFilmes()
-  const { error, isError, data, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = filmesQuery
-
-  if (isError) return (
-    <View>
-      <Text>Erro ao buscar dados</Text>
-      <Text>{error.message}</Text>
-    </View>
-  )
-
-  const filmes = data?.pages.flatMap(
-    (page) => page.results
-  ) ?? [];
+  const [category, setCategory] = useState<'top' | 'nowPlaying' | 'upcoming'>('top');
+  const SelectedCategory = options[category];
 
   return (
-    <View style={{
-      margin: 5
-    }}>
-      <FlatList 
-        data={filmes}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <MovieCard data={item} />
-        )}
-        onEndReached={() => {
-          if (hasNextPage && !isFetchingNextPage) fetchNextPage()
-        }}
-        onEndReachedThreshold={0.5}
-        ListFooterComponent={() => {
-          if (isLoading) return <ActivityIndicator size={"large"} />
-        }}
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#000" }}>
+      <Select
+        options={['top', 'nowPlaying', 'upcoming']}
+        value={category}
+        onChange={setCategory}
       />
-    </View>
+      <Animated.View
+        key={category}
+        entering={FadeIn.duration(250)}
+        exiting={FadeOut.duration(200)}
+        style={{ flex: 1 }}
+      >
+        <SelectedCategory />
+      </Animated.View>
+    </SafeAreaView>
   );
 }
 

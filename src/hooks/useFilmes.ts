@@ -1,18 +1,29 @@
 import { apiTmdb } from "@/service/api";
-import { MovieResult, PageResponse } from "@/types/movies.tmdb";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { MovieResult, PageResponse } from "@/types/movies";
+import { usePaginatedQuery } from "./usePaginatedQuery";
 
-const DISCOVER_URL = "/discover/movie"
 
 export function useFilmes(){
     const buscarTopRated = async (page: number) => {
         const { data } = await apiTmdb.get<PageResponse<MovieResult>>(
-            DISCOVER_URL,
+            '/movie/top_rated',
             {
                 params: {
                     language: "pt-BR",
-                    include_adult: false,
-                    include_video: false,
+                    page
+                }
+            }
+        );
+
+        return data;
+    };
+    
+    const buscarNowPlaying = async (page: number) => {
+        const { data } = await apiTmdb.get<PageResponse<MovieResult>>(
+            '/movie/now_playing',
+            {
+                params: {
+                    language: "pt-BR",
                     page
                 }
             }
@@ -21,23 +32,38 @@ export function useFilmes(){
         return data;
     };
 
-    const filmesQuery = useInfiniteQuery({
-        queryKey: ["filmes", "top-rated"],
-
-        initialPageParam: 1,
-
-        queryFn: ({ pageParam }) => buscarTopRated(pageParam),
-
-        getNextPageParam: (lastPage) => {
-            if (lastPage.page >= lastPage.total_pages) {
-                return undefined;
+    const buscarUpcoming = async (page: number) => {
+        const { data } = await apiTmdb.get<PageResponse<MovieResult>>(
+            '/movie/upcoming',
+            {
+                params: {
+                    language: "pt-BR",
+                    page
+                }
             }
+        );
 
-            return lastPage.page + 1;
-        }
-    });
+        return data;
+    };
+
+    const topFilmesQuery =  usePaginatedQuery(
+        ['filmes', 'top-rated'],
+        buscarTopRated
+    )
+
+    const nowPlayingQuery = usePaginatedQuery(
+        ['filmes', 'now_playing'],
+        buscarNowPlaying
+    )
+
+    const upcomingQuery = usePaginatedQuery(
+        ['filmes', 'upcoming'],
+        buscarUpcoming
+    )
 
     return {
-        filmesQuery
+        topFilmesQuery,
+        nowPlayingQuery,
+        upcomingQuery
     }
 }
