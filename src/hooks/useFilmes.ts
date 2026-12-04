@@ -46,6 +46,17 @@ export function useFilmes(){
         return data;
     };
 
+    const buscarPorNome = async (query: string) => {
+        const { data } = await apiTmdb.get<PageResponse<MovieResult>>('/search/movie', {
+            params: {
+                language: "pt-BR",
+                include_adult: false,
+                query: query.trim()
+            }
+        });
+        return data;
+    }
+
     const topFilmesQuery =  usePaginatedQuery(
         ['filmes', 'top-rated'],
         buscarTopRated
@@ -64,6 +75,7 @@ export function useFilmes(){
     return {
         topFilmesQuery,
         nowPlayingQuery,
-        upcomingQuery
+        upcomingQuery,
+        buscarPorNome
     }
 }

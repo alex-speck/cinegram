@@ -14,7 +14,7 @@ interface CustomFlatListProps<T> {
   data: T[];
   renderComponent: ComponentType<{ item: T }>;
   keyExtractor: (item: T) => string;
-  onEndReached: ()=>void;
+  onEndReached?: ()=>void;
   isLoading?: boolean;
 }
 
