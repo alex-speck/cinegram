@@ -1,5 +1,5 @@
 
-import { useBottomTabBarHeight } from "expo-router/build/layouts/TabsClient.js";
+import { useSafeBottomTabBarHeight } from "@/hooks/useSafeBottomTabBarHeight";
 import { ArrowUp } from "lucide-react-native";
 import { useRef, useState, type ComponentType } from "react";
 import {
@@ -14,7 +14,8 @@ interface CustomFlatListProps<T> {
   data: T[];
   renderComponent: ComponentType<{ item: T }>;
   keyExtractor: (item: T) => string;
-  onEndReached?: ()=>void;
+  horizontal?: boolean;
+  onEndReached?: () => void;
   isLoading?: boolean;
 }
 
@@ -23,38 +24,50 @@ function CustomFlatList<T>({
   renderComponent: RenderComponent,
   keyExtractor,
   isLoading = false,
-  onEndReached
+  onEndReached,
+  horizontal = false
 }: CustomFlatListProps<T>) {
   const flatListRef = useRef<FlatList<T> | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const tabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight = useSafeBottomTabBarHeight();
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={horizontal ? undefined : { flex: 1 }}>
       <FlatList
         ref={flatListRef}
         data={data}
         keyExtractor={keyExtractor}
         renderItem={({ item }) => <RenderComponent item={item} />}
+        horizontal={horizontal}
         showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={{
           gap: 10,
-          paddingBottom: 100,
+          paddingBottom: !horizontal ? 100 : 0,
         }}
-        onScroll={(event) => {
-          const offset = event.nativeEvent.contentOffset.y;
-          setShowScrollTop((current) => {
-            const shouldShow = offset > 500;
-            return current === shouldShow ? current : shouldShow;
-          });
-        }}
+        onScroll={
+          horizontal
+            ? undefined
+            : (event) => {
+              const offset = event.nativeEvent.contentOffset.y;
+              setShowScrollTop((current) => {
+                const shouldShow = offset > 500;
+                return current === shouldShow ? current : shouldShow;
+              });
+            }
+        }
         onEndReachedThreshold={0.5}
         onEndReached={onEndReached}
         scrollEventThrottle={16}
         ListFooterComponent={() => {
-            if (isLoading) return <ActivityIndicator color={'#ffffff'} size="large" />;
-            return <Text>Fim da lista.</Text>;
-          }}
+          horizontal
+            ? null
+            : isLoading
+              ? <ActivityIndicator color="#ffffff" size="large" />
+              : <Text>Fim da lista.</Text>
+        }
+        }
+
       />
 
       {showScrollTop && (

@@ -24,6 +24,7 @@ export default function Index() {
     <SafeAreaView style={{ flex: 1, backgroundColor: "#000" }}>
       <Select
         options={['top', 'nowPlaying', 'upcoming']}
+        labels={['Top Filmes', 'Em Cartaz', 'Lançamentos']}
         value={category}
         onChange={setCategory}
       />

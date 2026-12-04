@@ -3,11 +3,12 @@ import { Pressable, Text, View } from 'react-native'
 
 interface SelectProps {
     options: string[],
+    labels: string[],
     value: string,
     onChange: SetStateAction<any>
 }
 
-const Select = ({ options, value, onChange }: SelectProps) => {
+const Select = ({ labels, options, value, onChange }: SelectProps) => {
     if (!options.includes(value)) {
         throw new Error("Value must be included as an option")
     }
@@ -19,7 +20,7 @@ const Select = ({ options, value, onChange }: SelectProps) => {
             gap: 10,
             flexWrap: 'wrap',
         }}>
-            {options.map((option) => {
+            {options.map((option, index) => {
                 const selected = value === option;
 
                 return (
@@ -41,7 +42,7 @@ const Select = ({ options, value, onChange }: SelectProps) => {
                             fontWeight: '700',
                             letterSpacing: 0.5,
                         }}>
-                            {option.toUpperCase()}
+                            {labels.at(index)}
                         </Text>
                     </Pressable>
                 );

@@ -1,5 +1,5 @@
 import { apiTmdb } from "@/service/api";
-import { MovieResult, PageResponse } from "@/types/movies";
+import { MovieDetails, MovieResult, PageResponse } from "@/types/movies";
 import { usePaginatedQuery } from "./usePaginatedQuery";
 
 
@@ -57,6 +57,17 @@ export function useFilmes(){
         return data;
     }
 
+    const buscarDetalhesFilme = async (id: number) => {
+        const { data } = await apiTmdb.get<MovieDetails>(`/movie/${id}`, {
+            params: {
+                language: "pt-BR",
+                append_to_response: "recommendations"
+            }
+        })
+
+        return data;
+    }
+
     const topFilmesQuery =  usePaginatedQuery(
         ['filmes', 'top-rated'],
         buscarTopRated
@@ -76,6 +87,7 @@ export function useFilmes(){
         topFilmesQuery,
         nowPlayingQuery,
         upcomingQuery,
-        buscarPorNome
+        buscarPorNome,
+        buscarDetalhesFilme
     }
 }

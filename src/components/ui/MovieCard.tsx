@@ -1,5 +1,7 @@
 import { MovieResult } from "@/types/movies";
-import { Image, Text, View } from "react-native";
+import { router } from "expo-router";
+import { ChevronRight } from "lucide-react-native";
+import { Image, Pressable, Text, useWindowDimensions, View } from "react-native";
 import Rating from "./Rating";
 
 interface MovieCardProps {
@@ -7,6 +9,7 @@ interface MovieCardProps {
 }
 
 export default function MovieCard({ item }: MovieCardProps) {
+    const { width } = useWindowDimensions()
 
     const releaseYear = item.release_date
         ? item.release_date.substring(0, 4)
@@ -17,7 +20,6 @@ export default function MovieCard({ item }: MovieCardProps) {
             flexDirection: 'row',
             padding: 12,
             gap: 14,
-            height: 200,
             backgroundColor: '#1C1C1E',
             borderRadius: 18,
             borderWidth: 1,
@@ -31,6 +33,7 @@ export default function MovieCard({ item }: MovieCardProps) {
                     width: 115,
                     height: 170,
                     borderRadius: 12,
+                    alignSelf: 'center',
                     backgroundColor: '#333336',
                 }}
                 resizeMode="cover"
@@ -74,6 +77,30 @@ export default function MovieCard({ item }: MovieCardProps) {
                 >
                     {item.overview || 'Sinopse indisponível.'}
                 </Text>
+                <Pressable
+                    onPress={() => router.push({
+                        pathname: '/filme/[id]',
+                        params: { id: item.id.toString() }
+                    })}
+                    style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        alignSelf: 'flex-start',
+                        gap: 5,
+                        marginTop: 'auto',
+                        paddingVertical: 5,
+                    }}
+                >
+                    <Text style={{
+                        color: '#FBBF24',
+                        fontSize: 13,
+                        fontWeight: '600',
+                    }}>
+                        Ver detalhes
+                    </Text>
+
+                    <ChevronRight size={17} color="#FBBF24" />
+                </Pressable>
             </View>
         </View>
     )
