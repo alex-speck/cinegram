@@ -1,7 +1,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Tabs } from "expo-router";
-import { Clapperboard, Search } from "lucide-react-native";
+import { Clapperboard, NotebookText, Search } from "lucide-react-native";
 import { StatusBar, useWindowDimensions } from "react-native";
 
 const queryClient = new QueryClient();
@@ -51,6 +51,13 @@ export default function RootLayout() {
           options={{
             tabBarLabel: 'Buscar',
             tabBarIcon: ({ color, focused, size }) => (<Search size={size} color={color} />)
+          }}
+        />
+        <Tabs.Screen 
+          name="resenhas"
+          options={{
+            tabBarLabel: 'Resenhas',
+            tabBarIcon: ({ color, size }) => (<NotebookText color={color} size={size} />)
           }}
         />
       </Tabs>

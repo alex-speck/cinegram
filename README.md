@@ -1,56 +1,77 @@
-# Welcome to your Expo app 👋
+# Cinegram
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile para descobrir filmes e registrar suas próprias resenhas. Os dados dos filmes vêm da API do [TMDB](https://www.themoviedb.org/), e as resenhas ficam salvas localmente no aparelho.
 
-## Get started
+## Sobre o app
 
-1. Install dependencies
+O Cinegram se conecta à API do TMDB e oferece:
+
+- **Mais bem avaliados**: lista dos filmes com as melhores notas, exibidos em cartas.
+- **Lançamentos**: filmes recém-lançados ou em cartaz.
+- **Busca**: pesquisa de filmes por nome.
+- **Resenhas locais**: depois de escolher um filme, você registra a data em que assistiu, uma nota de 0 a 10 (aceita decimais, como 8.5) e o texto da resenha. Tudo é salvo em um banco SQLite no próprio dispositivo, sem necessidade de conta ou servidor.
+
+## Tecnologias
+
+- React Native com Expo
+- TypeScript
+- TanStack Query (cache e requisições)
+- expo-sqlite (armazenamento local)
+- API do TMDB
+
+## Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 18 ou superior
+- npm
+- Aplicativo **Expo Go** no celular (Android ou iOS), ou um emulador configurado
+
+## Como rodar
+
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/alex-speck/cinegram.git
+   cd cinegram
+   ```
+
+2. Instale as dependências:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Crie um arquivo `.env` na raiz do projeto com as variáveis abaixo:
+
+   ```dotenv
+   EXPO_PUBLIC_TMDB_BASE_URL=https://api.themoviedb.org/3
+   EXPO_PUBLIC_TMDB_ACCESS_TOKEN=seu_token_de_acesso_do_tmdb
+   ```
+
+   > Para gerar um token próprio, crie uma conta gratuita no TMDB e copie o **API Read Access Token** em *Configurações > API*.
+
+4. Inicie o projeto:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+5. Abra o app:
+   - **Celular**: escaneie o QR Code com o Expo Go.
+   - **Android (emulador)**: pressione `a` no terminal.
+   - **iOS (simulador, apenas macOS)**: pressione `i` no terminal.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Variáveis de ambiente
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Variável | Descrição |
+| --- | --- |
+| `EXPO_PUBLIC_TMDB_BASE_URL` | URL base da API do TMDB (`https://api.themoviedb.org/3`) |
+| `EXPO_PUBLIC_TMDB_ACCESS_TOKEN` | Token de acesso (Bearer) da API do TMDB |
 
-## Get a fresh project
+## Observações
 
-When you're ready, run:
+- O arquivo `.env` não deve ser versionado. Confirme que ele está no `.gitignore`.
+- Se alterar o schema do banco durante o desenvolvimento (por exemplo, adicionar uma coluna), desinstale o app ou apague o banco local para ele ser recriado, já que o `CREATE TABLE IF NOT EXISTS` não altera tabelas existentes.
 
-```bash
-npm run reset-project
-```
+## Autor
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+[alex-speck](https://github.com/alex-speck)

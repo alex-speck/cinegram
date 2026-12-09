@@ -2,8 +2,10 @@
 
 import CustomFlatList from '@/components/functional/CustomFlatList'
 import MovieCard from '@/components/ui/MovieCard'
+import NoWifi from '@/components/ui/NoWifi'
 import { useDebounce } from '@/hooks/useDebounde'
 import { useFilmes } from '@/hooks/useFilmes'
+import { useNetInfo } from '@react-native-community/netinfo'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowUp, Search, X } from 'lucide-react-native'
 import { useState } from 'react'
@@ -21,6 +23,13 @@ export default function Buscar() {
     queryFn: () => buscarPorNome(queryDebounce),
     enabled: queryDebounce.trim().length >= 2
   })
+
+  const { type, isConnected, isWifiEnabled } = useNetInfo();
+
+
+  if(!isConnected || !isWifiEnabled) return (
+    <NoWifi />
+  )
 
 
   return (

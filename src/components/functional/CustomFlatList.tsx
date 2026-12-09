@@ -59,13 +59,13 @@ function CustomFlatList<T>({
         onEndReachedThreshold={0.5}
         onEndReached={onEndReached}
         scrollEventThrottle={16}
-        ListFooterComponent={() => {
+        ListFooterComponent={() => (
           horizontal
             ? null
             : isLoading
               ? <ActivityIndicator color="#ffffff" size="large" />
               : <Text>Fim da lista.</Text>
-        }
+  )
         }
 
       />

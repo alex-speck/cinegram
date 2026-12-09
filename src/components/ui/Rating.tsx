@@ -1,7 +1,7 @@
 import { Star } from "lucide-react-native";
 import { Text, View } from 'react-native';
 
-function Rating({ rating, voteCount }: { rating: number, voteCount: number }) {
+function Rating({ rating, voteCount }: { rating: number, voteCount?: number }) {
     const normalized = Math.max(0, Math.min(rating / 10, 1));
 
     if (!rating) {
@@ -54,12 +54,12 @@ function Rating({ rating, voteCount }: { rating: number, voteCount: number }) {
                 </Text>
             </View>
 
-            <Text style={{
+            {voteCount && <Text style={{
                 color: '#9CA3AF',
                 fontSize: 11,
             }}>
                 {voteCount.toLocaleString('pt-BR')} avaliações
-            </Text>
+            </Text>}
         </View>
     );
 }

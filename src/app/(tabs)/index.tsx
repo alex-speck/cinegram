@@ -2,7 +2,9 @@
 import NowPlayingMovies from "@/components/page/NowPlayingMovies";
 import TopRatedMovies from "@/components/page/TopRatedMovies";
 import UpcomingMovies from "@/components/page/UpcomingMovies";
+import NoWifi from "@/components/ui/NoWifi";
 import Select from "@/components/ui/Select";
+import { useNetInfo } from "@react-native-community/netinfo";
 import { useState } from "react";
 import Animated, {
   FadeIn,
@@ -19,6 +21,13 @@ const options = {
 export default function Index() {
   const [category, setCategory] = useState<'top' | 'nowPlaying' | 'upcoming'>('top');
   const SelectedCategory = options[category];
+
+  const { type, isConnected, isWifiEnabled } = useNetInfo();
+
+
+  if(!isConnected || !isWifiEnabled) return (
+    <NoWifi />
+  )
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#000" }}>
